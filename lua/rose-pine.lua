@@ -1220,18 +1220,21 @@ end
 
 ---@param variant Variant | nil
 function M.colorscheme(variant)
-	config.extend_options({ variant = variant })
+	config.active_variant = variant
+	package.loaded["rose-pine.palette"] = nil
 
+	local name = variant and "rose-pine-" .. variant or "rose-pine"
+	local switching = vim.g.colors_name ~= name
 	vim.opt.termguicolors = true
 	if vim.g.colors_name then
 		vim.cmd("hi clear")
 		vim.cmd("syntax reset")
 	end
-	vim.g.colors_name = "rose-pine"
+	vim.g.colors_name = name
 
-	if variant == "dawn" then
+	if switching and variant == "dawn" then
 		vim.o.background = "light"
-	elseif variant == "main" or variant == "moon" then
+	elseif switching and (variant == "main" or variant == "moon") then
 		vim.o.background = "dark"
 	end
 
