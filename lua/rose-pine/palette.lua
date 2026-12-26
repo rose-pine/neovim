@@ -1,4 +1,5 @@
-local options = require("rose-pine.config").options
+local config = require("rose-pine.config")
+local options = config.options
 local variants = {
 	main = {
 		_nc = "#16141f",
@@ -71,8 +72,9 @@ if options.palette ~= nil and next(options.palette) then
 	end
 end
 
-if variants[options.variant] ~= nil then
-	return variants[options.variant]
+local variant = config.active_variant or options.variant
+if variants[variant] ~= nil then
+	return variants[variant]
 end
 
 return vim.o.background == "light" and variants.dawn or variants[options.dark_variant or "main"]
